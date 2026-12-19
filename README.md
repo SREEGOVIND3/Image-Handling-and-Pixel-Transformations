@@ -1,173 +1,272 @@
-# Image-Handling-and-Pixel-Transformations-Using-OpenCV 
+# Image Processing using OpenCV
 
-## AIM:
-Write a Python program using OpenCV that performs the following tasks:
 
-1) Read and Display an Image.  
-2) Adjust the brightness of an image.  
-3) Modify the image contrast.  
-4) Generate a third image using bitwise operations.
+# Program Developed By
 
-## Software Required:
-- Anaconda - Python 3.7
-- Jupyter Notebook (for interactive development and execution)
+**Name:** AKASH PRAKASH
 
-## Algorithm:
-### Step 1:
-Load an image from your local directory and display it.
+**Register Number:** 212224240008
 
-### Step 2:
-Create a matrix of ones (with data type float64) to adjust brightness.
 
-### Step 3:
-Create brighter and darker images by adding and subtracting the matrix from the original image.  
-Display the original, brighter, and darker images.
+## AIM
+Write a Python program using OpenCV to perform basic image processing operations including:
 
-### Step 4:
-Modify the image contrast by creating two higher contrast images using scaling factors of 1.1 and 1.2 (without overflow fix).  
-Display the original, lower contrast, and higher contrast images.
+- Read and display an image.
+- Draw basic shapes and text.
+- Perform color space conversions.
+- Access and modify pixel values.
+- Resize and crop an image.
+- Flip an image horizontally and vertically.
 
-### Step 5:
-Split the image (boy.jpg) into B, G, R components and display the channels
+---
 
-## Program Developed By:
-- **Name:** [Your Name Here]  
-- **Register Number:** [Your Register Number Here]
+## Software Required
+- Anaconda (Python 3.7 or above)
+- Jupyter Notebook
+- OpenCV (`cv2`)
+- Matplotlib
 
-  ### Ex. No. 01
+---
 
-#### 1. Read the image ('Eagle_in_Flight.jpg') using OpenCV imread() as a grayscale image.
+## Algorithm
+
+### Step 1
+Import the required libraries (`cv2`, `matplotlib.pyplot`).
+
+### Step 2
+Read the image from the local directory and display it.
+
+### Step 3
+Draw graphical objects such as:
+- Line
+- Circle
+- Rectangle
+- Text
+
+### Step 4
+Convert the image into different color spaces:
+- RGB
+- HSV
+- Grayscale
+- YCrCb
+
+### Step 5
+Modify pixel values by changing a selected region.
+
+### Step 6
+Resize the image.
+
+### Step 7
+Crop a Region of Interest (ROI).
+
+### Step 8
+Flip the image horizontally and vertically.
+
+---
+
+# Ex. No. 01
+
+## 1. Import the required libraries.
+
 ```python
-# YOUR CODE HERE
+import cv2
+import matplotlib.pyplot as plt
 ```
 
-#### 2. Print the image width, height & Channel.
+---
+
+## 2. Read the image.
+
 ```python
-# YOUR CODE HERE
+img = cv2.imread("Joel_John_Jobinse_Photo.jpg")
+img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 ```
 
-#### 3. Display the image using matplotlib imshow().
+## 3. Display the image.
+
 ```python
-# YOUR CODE HERE
+plt.imshow(img)
+plt.axis("off")
+plt.show()
 ```
 
-#### 4. Save the image as a PNG file using OpenCV imwrite().
+
+
+---
+
+## 4. Draw a diagonal line.
+
 ```python
-# YOUR CODE HERE
+cv2.line(img, (0,0), (500,500), (255,0,0), 5)
+
+plt.imshow(img)
+plt.axis("off")
+plt.show()
 ```
 
-#### 5. Read the saved image above as a color image using cv2.cvtColor().
+
+---
+
+## 5. Draw a circle.
+
 ```python
-# YOUR CODE HERE
+cv2.circle(img, (350,250), 80, (0,255,0), 5)
+
+plt.imshow(img)
+plt.axis("off")
+plt.show()
 ```
 
-#### 6. Display the Colour image using matplotlib imshow() & Print the image width, height & channel.
+
+
+---
+
+## 6. Draw a rectangle.
+
 ```python
-# YOUR CODE HERE
+cv2.rectangle(img, (80,100), (280,320), (255,255,0), 4)
+
+plt.imshow(img)
+plt.axis("off")
+plt.show()
 ```
 
-#### 7. Crop the image to extract any specific (Eagle alone) object from the image.
+
+---
+
+## 7. Add text to the image.
+
 ```python
-# YOUR CODE HERE
+cv2.putText(
+    img,
+    "Joel John Jobinse",
+    (50,50),
+    cv2.FONT_HERSHEY_SIMPLEX,
+    1,
+    (255,0,255),
+    2
+)
+
+plt.imshow(img)
+plt.axis("off")
+plt.show()
 ```
 
-#### 8. Resize the image up by a factor of 2x.
+
+---
+
+## 8. Convert the image to HSV.
+
 ```python
-# YOUR CODE HERE
+hsv = cv2.cvtColor(img, cv2.COLOR_RGB2HSV)
+
+plt.imshow(hsv)
+plt.axis("off")
+plt.show()
 ```
 
-#### 9. Flip the cropped/resized image horizontally.
+---
+
+## 9. Convert the image to Grayscale.
+
 ```python
-# YOUR CODE HERE
+gray = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY)
+
+plt.imshow(gray, cmap="gray")
+plt.axis("off")
+plt.show()
 ```
 
-#### 10. Read in the image ('Apollo-11-launch.jpg').
+
+---
+
+## 10. Convert the image to YCrCb.
+
 ```python
-# YOUR CODE HERE
+ycrcb = cv2.cvtColor(img, cv2.COLOR_RGB2YCrCb)
+
+plt.imshow(ycrcb)
+plt.axis("off")
+plt.show()
 ```
 
-#### 11. Add the following text to the dark area at the bottom of the image (centered on the image):
+---
+
+## 11. Convert HSV back to RGB.
+
 ```python
-text = 'Apollo 11 Saturn V Launch, July 16, 1969'
-font_face = cv2.FONT_HERSHEY_PLAIN
-# YOUR CODE HERE: use putText()
+rgb = cv2.cvtColor(hsv, cv2.COLOR_HSV2RGB)
+
+plt.imshow(rgb)
+plt.axis("off")
+plt.show()
 ```
 
-#### 12. Draw a magenta rectangle that encompasses the launch tower and the rocket.
+---
+
+## 12. Access and modify pixel values.
+
 ```python
-rect_color = magenta
-# YOUR CODE HERE
+modified = img.copy()
+
+modified[100:180,100:180] = [255,255,255]
+
+plt.imshow(modified)
+plt.axis("off")
+plt.show()
 ```
 
-#### 13. Display the final annotated image.
+---
+
+## 13. Resize the image.
+
 ```python
-# YOUR CODE HERE
+resized = cv2.resize(img, None, fx=0.5, fy=0.5)
+
+plt.imshow(resized)
+plt.axis("off")
+plt.show()
 ```
 
-#### 14. Read the image ('Boy.jpg').
+
+---
+
+## 14. Crop the image.
+
 ```python
-# YOUR CODE HERE
+crop = img[100:450,100:400]
+
+plt.imshow(crop)
+plt.axis("off")
+plt.show()
 ```
 
-#### 15. Adjust the brightness of the image.
+---
+
+## 15. Flip the image horizontally.
+
 ```python
-# Create a matrix of ones (with data type float64)
-# matrix_ones = 
-# YOUR CODE HERE
+horizontal = cv2.flip(img, 1)
+
+plt.imshow(horizontal)
+plt.axis("off")
+plt.show()
 ```
 
-#### 16. Create brighter and darker images.
+---
+
+## 16. Flip the image vertically.
+
 ```python
-img_brighter = cv2.add(img, matrix)
-img_darker = cv2.subtract(img, matrix)
-# YOUR CODE HERE
+vertical = cv2.flip(img, 0)
+
+plt.imshow(vertical)
+plt.axis("off")
+plt.show()
 ```
 
-#### 17. Display the images (Original Image, Darker Image, Brighter Image).
-```python
-# YOUR CODE HERE
-```
+---
 
-#### 18. Modify the image contrast.
-```python
-# Create two higher contrast images using the 'scale' option with factors of 1.1 and 1.2 (without overflow fix)
-matrix1 = 
-matrix2 = 
-# img_higher1 = 
-# img_higher2 = 
-# YOUR CODE HERE
-```
+# Result
 
-#### 19. Display the images (Original, Lower Contrast, Higher Contrast).
-```python
-# YOUR CODE HERE
-```
-
-#### 20. Split the image (boy.jpg) into the B,G,R components & Display the channels.
-```python
-# YOUR CODE HERE
-```
-
-#### 21. Merged the R, G, B , displays along with the original image
-```python
-# YOUR CODE HERE
-```
-
-#### 22. Split the image into the H, S, V components & Display the channels.
-```python
-# YOUR CODE HERE
-```
-#### 23. Merged the H, S, V, displays along with original image.
-```python
-# YOUR CODE HERE
-```
-
-## Output:
-- **i)** Read and Display an Image.  
-- **ii)** Adjust Image Brightness.  
-- **iii)** Modify Image Contrast.  
-- **iv)** Generate Third Image Using Bitwise Operations.
-
-## Result:
-Thus, the images were read, displayed, brightness and contrast adjustments were made, and bitwise operations were performed successfully using the Python program.
-
+Thus, the image was successfully read, displayed, modified using various OpenCV drawing functions, converted into different color spaces, resized, cropped, and flipped successfully using Python and OpenCV.
